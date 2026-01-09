@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Models\Listing;
 
+Auth::routes();
+
 // All Listings
 Route::get('/', [ListingController::class, 'index']);
 
@@ -32,10 +34,23 @@ Route::get('/', [ListingController::class, 'index']);
 
 
 // Show create Form
-Route::get('/listings/create', [ListingController::class, 'create']);
+//Route::get('/listings/create', [ListingController::class, 'create']);
 
 // Store Listing Data
-Route::post('/listings', [ListingController::class, 'store']);
+//Route::post('/listings', [ListingController::class, 'store']);
+Route::middleware('auth')->group(function () {
+    Route::get('/listings/create', [ListingController::class, 'create']);
+
+    Route::post('/listings', [ListingController::class, 'store'])->name('listings.store');
+});
 
 // Show Single Post
 Route::get('/listings/{listing}', [ListingController::class, 'show']);
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
